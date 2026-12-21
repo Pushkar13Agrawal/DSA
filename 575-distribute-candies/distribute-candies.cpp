@@ -1,15 +1,10 @@
 class Solution {
 public:
     int distributeCandies(vector<int>& candyType) {
-        sort(candyType.begin(),candyType.end());
-        int diff=1;
-        int n=candyType.size();
-        for(int i=1;i<candyType.size();i++){
-            if(candyType[i]!=candyType[i-1]){
-                diff++;
-            }
+        unordered_set<int>st;
+        for(int i=0;i<candyType.size();i++){
+             st.insert(candyType[i]);
         }
-        return min(diff,n/2);
+        return min(st.size(),candyType.size()/2);
     }
-
 };
