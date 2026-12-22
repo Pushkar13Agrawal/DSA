@@ -8,22 +8,12 @@ public:
             freq[s[i] - 'a']++;
         }
 
-        vector<int> arr;
-
-        for (int i = 0; i < 26; i++) {
-            if (freq[i] > 0) {
-                arr.push_back(freq[i]);
-            }
-        }
-
-        sort(arr.begin(), arr.end());
-
-        int toRemove = arr.size() - k;
+        sort(freq.begin(), freq.end());
 
         int ans = 0;
 
-        for (int i = 0; i < toRemove; i++) {
-            ans += arr[i];
+        for (int i = 0; i < freq.size() - k; i++) {
+            ans += freq[i];
         }
 
         return ans;
