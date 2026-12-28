@@ -12,19 +12,19 @@ public:
                 diff[r + 1]--;
             }
         }
-        int cnt = 0;
-        int cumsum = 0;
+        int CumSum = 0;
+        int Cnt = 0;
         for (int i = 0; i < n; i++) {
-            cumsum += diff[i];
-            if (cumsum == 0) {
-                cnt += 1;
-                cumsum += 1;
-                int R = min(n - 1, i + 2);
-                if (R + 1 < n) {
-                    diff[R + 1]--;
+            CumSum += diff[i];
+            if (CumSum == 0) {
+                Cnt += 1;
+                CumSum += 1;
+                int Range = min(n - 1, i + 2);
+                if (Range + 1 < n) {
+                    diff[Range + 1]--;
                 }
             }
         }
-        return cnt;
+        return Cnt;
     }
 };
