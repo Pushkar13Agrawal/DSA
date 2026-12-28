@@ -6,9 +6,9 @@ public:
         vector<bool> ans(n, true);
         ans[0] = false;
         ans[1] = false;
-        for (int i = 2; i < n; i++) {
+        for (long long i = 2; 1LL * i * i < n; i++) {
             if (ans[i] == true) {
-                for (int j = i * 2; j < n; j += i) {
+                for (long long j = 1LL * i * i; j < n; j += i) {
                     ans[j] = false;
                 }
             }
